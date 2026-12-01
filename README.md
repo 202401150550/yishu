@@ -3,7 +3,7 @@
 > 会自己长记忆的 AI 伙伴：**鸿蒙（HarmonyOS / ArkTS / ArkUI）App 为主体**，
 > 虚穹枢仿生记忆神经网络内核为支撑，融合链路把三端连成一条真实数据链。
 
-![应用截图](./hongmo/openharmony-App-YunmoAi-master/openharmony-App-YunmoAi-master/doc/images/app_images.jpg)
+![首页](./docs/screenshots/home.jpeg)  ![对话](./docs/screenshots/chat.jpeg)
 
 ---
 
@@ -16,22 +16,29 @@
 - **有内在状态**：神经图谱可视化大脑网络与情绪链接，情绪随时间生长
 - **有智能体**：内置类 Claude Code / Codex 的智能体工作台（目标 → 拆解 → 工具 → 审批 → 结果）
 
-### 界面一览
+### 界面一览（模拟器实拍）
 
-| 页面 | 说明 |
-|---|---|
-| 首页 | 一键入口：状态 / 神经图谱 / 智能体 / 她的世界 |
-| 对话 | 和宥枢聊天，接入云端记忆内核 |
-| 记忆 | 聊天记忆 + 活动记录，可「记一笔」 |
-| 设置 | 运行模式（自动联动 / 独立演示）、内核地址、访问令牌 |
-| 神经图谱 | 来自内核的真实脑区网络（海马、颞叶…） |
-| 本子 / 画作 | 宥枢自己写的日记、自己画的画 |
+| 页面 | 截图 | 说明 |
+|---|---|---|
+| 首页 | ![首页](./docs/screenshots/home.jpeg) | 一键入口：状态 / 神经图谱 / 智能体 / 她的世界 |
+| 对话 | ![对话](./docs/screenshots/chat.jpeg) | 和宥枢聊天，接入云端记忆内核 |
+| 记忆 | ![记忆](./docs/screenshots/memory.jpeg) | 聊天记忆 + 活动记录，可「记一笔」 |
+| 设置 | ![设置](./docs/screenshots/settings.jpeg) | 运行模式（自动联动 / 独立演示）、内核地址、访问令牌 |
+| 神经图谱 | ![神经图谱](./docs/screenshots/mind.jpeg) | 来自内核的真实脑区网络（海马、颞叶…） |
+| 智能体 | ![智能体](./docs/screenshots/agent.jpeg) | 目标 / 待办 / 任务区工作台 |
+| 本子 | ![本子](./docs/screenshots/notebook.jpeg) | 宥枢自己写的日记 |
+| 画作 | ![画作](./docs/screenshots/drawings.jpeg) | 宥枢自己画的画 |
+| 睡眠 | ![睡眠](./docs/screenshots/sleep.jpeg) | 哄睡 / 唤醒 / 此刻想想 |
+
+> 📷 以上截图均来自本地模拟器（Mate 90 Pro，1280×2832）实拍，与部署到设备上的界面一致。
 
 ---
 
 ## 二、架构
 
-![架构图](./hongmo/openharmony-App-YunmoAi-master/openharmony-App-YunmoAi-master/doc/images/architecture.png)
+![架构示意](./hongmo/openharmony-App-YunmoAi-master/openharmony-App-YunmoAi-master/doc/images/architecture.png)
+
+> 上图为项目自带的架构示意（源自原版工程 doc/，示意分层关系，非界面截图）。
 
 ### 三端融合（一条真实数据链）
 
@@ -132,6 +139,8 @@ bash scripts/start-fusion.sh          # 一键：起内核 → 自检 → 编译
 项目自带演示视频（`doc/video/app.mp4`，约 0.8 MB），位于鸿蒙工程 `doc/` 目录下，可作为答辩 / 演示素材。
 
 ![视频封面](./hongmo/openharmony-App-YunmoAi-master/openharmony-App-YunmoAi-master/doc/images/video.png)
+
+> 上图为视频封面（源自原版工程 doc/，仅示意占位）。
 
 ---
 
