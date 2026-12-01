@@ -1,31 +1,139 @@
 # 宥枢 —— 基于 HarmonyOS 的智能伙伴应用
 
-> 会自己长记忆的 AI 伙伴：鸿蒙（HarmonyOS / ArkTS / ArkUI）App 为主体，
+> 会自己长记忆的 AI 伙伴：**鸿蒙（HarmonyOS / ArkTS / ArkUI）App 为主体**，
 > 虚穹枢仿生记忆神经网络内核为支撑，融合链路把三端连成一条真实数据链。
 
-## 仓库结构
+![应用截图](./hongmo/openharmony-App-YunmoAi-master/openharmony-App-YunmoAi-master/doc/images/app_images.jpg)
+
+---
+
+## 一、这是什么
+
+「宥枢」是一个运行在鸿蒙设备上的 AI 智能伙伴应用（bundleName `com.yoshu.mind`）：
+
+- **会自己长记忆**：聊天内容自动沉淀为记忆，下次打开还在
+- **有自己的时间**：会醒、会困、会睡，睡眠时整理记忆（可哄睡 / 唤醒 / 此刻想想）
+- **有内在状态**：神经图谱可视化大脑网络与情绪链接，情绪随时间生长
+- **有智能体**：内置类 Claude Code / Codex 的智能体工作台（目标 → 拆解 → 工具 → 审批 → 结果）
+
+### 界面一览
+
+| 页面 | 说明 |
+|---|---|
+| 首页 | 一键入口：状态 / 神经图谱 / 智能体 / 她的世界 |
+| 对话 | 和宥枢聊天，接入云端记忆内核 |
+| 记忆 | 聊天记忆 + 活动记录，可「记一笔」 |
+| 设置 | 运行模式（自动联动 / 独立演示）、内核地址、访问令牌 |
+| 神经图谱 | 来自内核的真实脑区网络（海马、颞叶…） |
+| 本子 / 画作 | 宥枢自己写的日记、自己画的画 |
+
+---
+
+## 二、架构
+
+![架构图](./hongmo/openharmony-App-YunmoAi-master/openharmony-App-YunmoAi-master/doc/images/architecture.png)
+
+### 三端融合（一条真实数据链）
+
+| 端 | 角色 | 技术栈 |
+|---|---|---|
+| **宥枢（鸿蒙 App）** | 主体 · 要交付、编译、演示的作品 | ArkTS / ArkUI（HarmonyOS NEXT，API 26） |
+| **虚穹枢内核** | 支撑 · 记忆神经网络 + 融合链路中枢（`/api/fusion/*`） | Node.js（`hongmo/xuqiongshu-main`） |
+| **ECHO 控制台** | 工具 · HDC 图形界面 + 链路上第三端 | Electron（不入库，见下方说明） |
+
+- App 默认**自动联动**：打开即探测内核并上报心跳，通了用真实数据，断了自动降级本地，不白屏；
+- 设置页可一键切「独立演示」完全离线；
+- 鸿蒙端写一句话，ECHO 与网页端立刻读得到（共同记忆 / 联动事件流）。
 
 ```
-├── privacy.json                          # 隐私配置
-├── hongmo/                               # 工作台
-│   ├── openharmony-App-YunmoAi-master/   # ★ 主体：鸿蒙应用（bak 内层同名目录为工程根）
-│   ├── xuqiongshu-main/                  # 支撑：虚穹枢神经网络内核（Node 服务）
-│   ├── yishu-atlas/                      # 配套：毕设资料图谱（浏览器端）
-│   ├── display-live/                     # 配套：答辩大屏（实时指标 LIVE）
-│   ├── assets/                           # 品牌资源
-│   ├── scripts/                          # 构建/签名/自检/部署脚本
-│   └── *.md                              # 架构、融合、部署、审计等文档
+┌─────────────┐   HTTP + x-fusion-token   ┌──────────────────┐
+│  宥枢 App    │ ─────────────────────────▶ │  虚穹枢内核 Node    │
+│ (HarmonyOS)  │ ◀───────────────────────── │  /api/fusion/*    │
+└─────────────┘   心跳/对话/图谱/记忆      └──────────────────┘
 ```
 
-## 快速开始
+---
 
-- **鸿蒙 App**：用 DevEco Studio 打开 `hongmo/openharmony-App-YunmoAi-master/openharmony-App-YunmoAi-master`，Sync 后 Run（详见《鸿蒙运行与打包分发指南.md》）
-- **内核 + 自检**：`node scripts/check-env.mjs` / `node scripts/check-fusion.mjs`
-- **一键**：`bash scripts/start-fusion.sh`（起内核 → 自检 → 编译签名 → 接线说明）
+## 三、快速开始
 
-> ⚠️ 签名材料（`scripts/signing/`，含私钥）、模拟器镜像、构建产物、依赖缓存均已排除，不入本仓库。
-> ⚠️ 公开仓库安全：默认访问令牌已置空，联调时请在 App「设置」页填写服务器 `kernel.env` 中配置的 `FUSION_TOKEN`。
+### 鸿蒙 App（主体）
 
-## 文档导航
+1. 用 **DevEco Studio**（26.x）打开：
+   `hongmo/openharmony-App-YunmoAi-master/openharmony-App-YunmoAi-master`
+2. File → Sync Project
+3. 配签名（自动生成调试证书即可）
+4. 选模拟器 / 真机 → Run
 
-详见 [`hongmo/README.md`](hongmo/README.md) 及同目录 `*.md` 文档。
+> 命令行一键「编译 → 签名 → 装包 → 启动」见 `hongmo/scripts/run-yunmoai.sh`；
+> 完整打包分发流程见《鸿蒙运行与打包分发指南.md》。
+
+### 内核 + 自检
+
+```bash
+node scripts/check-env.mjs            # 环境自检：Node / hdc / DevEco / ohpm / hvigor
+node scripts/check-fusion.mjs         # 三端融合链路自检（9 项真实 HTTP 断言）
+bash scripts/start-fusion.sh          # 一键：起内核 → 自检 → 编译签名 → 接线说明
+```
+
+> 脚本位于 `hongmo/scripts/`，请在其中运行。
+
+### 内核地址（三级优先级）
+
+1. App「设置」页运行时覆盖（不用重新编译）；
+2. 编译期默认 `EnvConfig.DEFAULT_BASE_URL`（当前云端 `http://8.148.15.231/yoshu`）；
+3. 本机联调 `http://127.0.0.1:7788`（配合 ECHO 反向端口映射）。
+
+---
+
+## 四、仓库结构
+
+```
+.
+├── README.md                       # 本文件
+├── privacy.json                    # 隐私配置
+└── hongmo/                         # 工作台
+    ├── openharmony-App-YunmoAi-master/   # ★ 主体：鸿蒙应用（内层同名目录为工程根）
+    ├── xuqiongshu-main/                  # 支撑：虚穹枢神经网络内核（Node）
+    ├── yishu-atlas/                      # 配套：毕设资料图谱（浏览器端）
+    ├── display-live/                     # 配套：答辩大屏（实时指标 LIVE）
+    ├── assets/                           # 品牌资源
+    ├── scripts/                          # 构建/签名/自检/部署脚本
+    └── *.md                              # 架构、融合、部署、审计等文档
+```
+
+---
+
+## 五、文档导航
+
+| 文档 | 内容 |
+|---|---|
+| [README（详细）](hongmo/README.md) | 全量说明：跑通三端、改造记录、验证结果 |
+| [架构与需求分析](hongmo/架构与需求分析.md) | 主次划分、低耦合分层、真实接口表 |
+| [融合联动说明](hongmo/融合联动说明.md) | 三端怎么从各跑各变成一条数据链 |
+| [鸿蒙运行与打包分发指南](hongmo/鸿蒙运行与打包分发指南.md) | 打开 / 打包 / 装到别的设备 |
+| [服务器部署指南](hongmo/服务器部署指南.md) | 部署到公网（阿里云 ECS）：systemd / Nginx TLS / 令牌 |
+| [接口映射表](hongmo/接口映射表.md) | 鸿蒙端 ↔ 内核全部接口映射 |
+| [品牌图标说明](hongmo/品牌图标说明.md) | 插画统一三端图标 |
+| [UI 审计与优化](hongmo/UI_AUDIT_2026-11-30.md) | 全页面审计 + 修复清单 + 下一步路线 |
+
+---
+
+## 六、安全说明
+
+- ✅ **签名私钥不入库**：`hongmo/scripts/signing/`（含 `.p12` 私钥）已排除；
+- ✅ **访问令牌已置空**：`EnvConfig.ets` 的默认 `FUSION_TOKEN` 已清空，联调时在 App「设置」页填写服务器 `kernel.env` 中对应值；
+- ✅ 模拟器镜像（GB 级 `.img/.qcow2`）、构建产物、依赖缓存（`node_modules` / `oh_modules`）、ECHO 工具源码均不入库；
+- ℹ️ ECHO（Electron 融合控制台）为第三方开源工具（上游 liriliri 系列），如需复现可参考 `hongmo/README.md` 中说明自行 `npm install && npm run build`。
+
+---
+
+## 七、关于演示视频
+
+项目自带演示视频（`doc/video/app.mp4`，约 0.8 MB），位于鸿蒙工程 `doc/` 目录下，可作为答辩 / 演示素材。
+
+![视频封面](./hongmo/openharmony-App-YunmoAi-master/openharmony-App-YunmoAi-master/doc/images/video.png)
+
+---
+
+> **题目建议**：《基于 HarmonyOS 的智能伙伴应用「宥枢」设计与实现》
+> 主体是鸿蒙应用；虚穹枢神经网络、Node 服务、ECHO 均为支撑技术栈。
