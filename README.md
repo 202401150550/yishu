@@ -24,6 +24,7 @@
 | 对话 | ![对话](./docs/screenshots/chat.jpeg) | 和宥枢聊天，接入云端记忆内核 |
 | 记忆 | ![记忆](./docs/screenshots/memory.jpeg) | 聊天记忆 + 活动记录，可「记一笔」 |
 | 设置 | ![设置](./docs/screenshots/settings.jpeg) | 运行模式（自动联动 / 独立演示）、内核地址、访问令牌 |
+| 状态 | ![状态](./docs/screenshots/state.jpeg) | 她醒着 / 心境 / 时间进度（实时来自内核） |
 | 神经图谱 | ![神经图谱](./docs/screenshots/mind.jpeg) | 来自内核的真实脑区网络（海马、颞叶…） |
 | 智能体 | ![智能体](./docs/screenshots/agent.jpeg) | 目标 / 待办 / 任务区工作台 |
 | 本子 | ![本子](./docs/screenshots/notebook.jpeg) | 宥枢自己写的日记 |
@@ -31,6 +32,19 @@
 | 睡眠 | ![睡眠](./docs/screenshots/sleep.jpeg) | 哄睡 / 唤醒 / 此刻想想 |
 
 > 📷 以上截图均来自本地模拟器（Mate 90 Pro，1280×2832）实拍，与部署到设备上的界面一致。
+
+### 控制台与配套大屏（浏览器演示）
+
+| 界面 | 截图 | 说明 |
+|---|---|---|
+| 智能体 12 步工具回路 | ![工具回路大屏](./docs/screenshots/console_ops.jpeg) | `display-live/ops-live.html`：宥枢工具调用轨迹 + 实时指标 |
+| 记忆神经网络 | ![神经网络大屏](./docs/screenshots/console_neural.jpeg) | `display-live/neural-live.html`：宥枢记忆神经网络可视化 |
+| 三端联动大屏 | ![三端联动](./docs/screenshots/console_yishu.jpeg) | `display-live/yishu-live.html`：三端链路实时状态 |
+| 智能体控制台 | ![智能体大屏](./docs/screenshots/console_agent.jpeg) | `display-live/agent-display-index.html`：智能体运行面板 |
+| 毕设资料图谱 | ![资料图谱](./docs/screenshots/atlas.jpeg) | `yishu-atlas/`：作品 / 方法 / 卡片笔记可视化图谱（银灰主题） |
+
+> 打开方式：`python -m http.server 8000 --directory display-live` → 浏览器访问各页面，
+> 右下角指标条 LIVE 显示 App 真实运行指标（经融合链路），内核离线时回退 SIMULATED 并标注。
 
 ---
 
