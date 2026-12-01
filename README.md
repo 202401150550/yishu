@@ -189,26 +189,15 @@ bash scripts/start-fusion.sh          # 一键：起内核 → 自检 → 编译
 
 ---
 
-## 七、关于演示视频
-
-项目自带演示视频（`doc/video/app.mp4`，约 0.8 MB），位于鸿蒙工程 `doc/` 目录下，可作为答辩 / 演示素材。
-
-![视频封面](./hongmo/openharmony-App-YunmoAi-master/openharmony-App-YunmoAi-master/doc/images/video.png)
-
-> 上图为视频封面（源自原版工程 doc/，仅示意占位）。
-
----
-
 > **题目建议**：《基于 HarmonyOS 的智能伙伴应用「宥枢」设计与实现》
 > 主体是鸿蒙应用；宥枢神经网络、Node 服务、ECHO 均为支撑技术栈。
 
 ---
 
-## 八、项目计划书与素材库
+## 七、项目计划书与素材库
 
 - 📋 **[项目计划书](./docs/项目计划书.md)**（另附 [Word 版](./docs/项目计划书.docx)）：任务背景/目标/详细内容/技术路线/实施计划/素材清单
 - 🖼️ **真实截图素材库**：`docs/screenshots/`（40 张，App 全页 + 智能体专题 + 控制台大屏 + 真机图）
-- 🎬 演示视频：鸿蒙工程 `doc/video/app.mp4`（0.8 MB）
 - 📚 文档体系（15 篇）：需求 / 设计 / 接口 / 部署 / 审计 / 复盘（见第五节导航）
 - 🗂️ 知识卡片：`yishu-atlas/vault/`（64 篇：作品库 / 方法库 / 开发日志）
 - 🌐 公网在线演示：`http://8.148.15.231/yoshu/` 与 `/live/*` 大屏（见第〇节）
