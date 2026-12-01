@@ -42,6 +42,7 @@
 | 三端联动大屏 | ![三端联动](./docs/screenshots/console_yishu.jpeg) | `display-live/yishu-live.html`：三端链路实时状态 |
 | 智能体控制台 | ![智能体大屏](./docs/screenshots/console_agent.jpeg) | `display-live/agent-display-index.html`：智能体运行面板 |
 | 毕设资料图谱 | ![资料图谱](./docs/screenshots/atlas.jpeg) | `yishu-atlas/`：作品 / 方法 / 卡片笔记可视化图谱（银灰主题） |
+| 虚穹枢网页端 | ![内核网页](./docs/screenshots/kernel_web.jpeg) | `xuqiongshu-main/.../public`：虚穹枢大脑（醒睡 / 脑图 / 本子 / 会话） |
 
 > 打开方式：`python -m http.server 8000 --directory display-live` → 浏览器访问各页面，
 > 右下角指标条 LIVE 显示 App 真实运行指标（经融合链路），内核离线时回退 SIMULATED 并标注。
