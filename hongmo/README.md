@@ -8,11 +8,11 @@
 > - **[《Harness 进化方案》](./Harness进化方案.md)** —— 把记忆系统进化为类似 DeepSeek Harness 的格式：12 项源码逐项对照（你 vs DSH）、P1~P4 分期路线图、相互优化建议（含可反哺 harness 的记忆引擎设计）
 > - **[《UI 整体审计与优化指引》](./UI_AUDIT_2026-11-30.md)** —— 全页面源码审计 + 本轮缺陷修复清单 + P0~P3 下一步优化路线（安全区适配 / 三态统一 / 单手可达 / 视觉收尾）
 > - **[《可视化与智能体优化 复盘·指正·交付》](./display-live/复盘指正与交付.md)** —— 11 轮实验的 Token 速率/缓存命中率实测结论、6 条不当之处指正（含模拟冒充、重复大括号、真实性边界）、7 条得当做法、可验收交付清单与后续待办
-> - **[《服务器部署指南》](./服务器部署指南.md)** —— 把虚穹枢内核部署到公网服务器（Ubuntu/阿里云 ECS）：systemd 守护、Nginx 反代 + TLS、`ALLOW_PUBLIC`/`FUSION_TOKEN` 开关、App 访问令牌设置、备份回滚；含智链跨境部署实操经验的吸收
+> - **[《服务器部署指南》](./服务器部署指南.md)** —— 把宥枢内核部署到公网服务器（Ubuntu/阿里云 ECS）：systemd 守护、Nginx 反代 + TLS、`ALLOW_PUBLIC`/`FUSION_TOKEN` 开关、App 访问令牌设置、备份回滚；含智链跨境部署实操经验的吸收
 > - **大屏两个画面（模拟回放 / LIVE 真实指标）**：`display-live/ops-live.html`（宥枢 12 步工具回路）+ `display-live/neural-live.html`（宥枢记忆神经网络），由 `scripts/make-ops-live.py` / `make-neural-live.py` 幂等生成；打开方式：`python -m http.server 8000 --directory display-live` → `http://127.0.0.1:8000/ops-live.html#ops`（或 `neural-live.html`），右下角指标条 LIVE 显示 App 真实运行指标（经融合链路），内核离线回退 SIMULATED 并标注
 
 > **主次定位（2026-11-29 修订）**：本作品的**主体是鸿蒙（HarmonyOS）应用**——
-> 要在鸿蒙环境里打开、运行、编译、演示的就是它。虚穹枢神经网络、Node 服务、ECHO
+> 要在鸿蒙环境里打开、运行、编译、演示的就是它。宥枢神经网络、Node 服务、ECHO
 > 都只是**为了实现鸿蒙端某几个功能而引入的支撑技术栈**，不是主角。
 > 推荐题目：**《基于 HarmonyOS 的智能伙伴应用「宥枢」设计与实现》**。
 > 上一版把神经网络写成"主"、鸿蒙写成"套壳"，方向反了，已纠正。
@@ -21,7 +21,7 @@
 |---|---|---|---|
 | **主体 · 鸿蒙应用** | 宥枢 App（原 YunMoAi 改造） | `openharmony-App-YunmoAi-master/...` | **主** —— 要交付、打开、编译、演示的作品；内建「共同记忆」同步能力 |
 | **桥 · 适配** | MindGateway + 融合链路客户端 | `.../ets/core/gateway/`、`.../ets/core/fusion/` | 支撑 —— 低耦合分层；默认自动联动内核，断网自动降级本地 |
-| **支撑 · 增强后端** | 虚穹枢神经网络 + 融合链路中枢 | 桌面版 `C:\Users\admin\Desktop\xuqiongshu-2.3.21\xuqiongshu-2.3.21`（**v2.3.21，已打融合补丁**；旧版 `xuqiongshu-main` 为 2.3.14 备份） | **次** —— 提供真实图谱/对话，并托管三端共享状态 |
+| **支撑 · 增强后端** | 宥枢神经网络 + 融合链路中枢 | 桌面版 `C:\Users\admin\Desktop\xuqiongshu-2.3.21\xuqiongshu-2.3.21`（**v2.3.21，已打融合补丁**；旧版 `xuqiongshu-main` 为 2.3.14 备份） | **次** —— 提供真实图谱/对话，并托管三端共享状态 |
 | **支撑 · 开发工具** | ECHO 融合控制台 / DevEco / hdc | `echo-master/echo-master` | 否 —— 编译、签名、端口映射、装包；同时是链路上的第三端 |
 
 **关键事实（本轮修订）**：App 默认从「独立演示」改为**「自动联动」**——
@@ -56,7 +56,7 @@ bash scripts/start-fusion.sh --stop     # 停掉本脚本启动的内核
 融合后已改名 **宥枢**、换图标、换包名 `com.yoshu.mind`，
 并砍掉原 App 的商业运营壳（PRO、送 Credits、邀请好友、外部 CDN 图片、登录注册、3 个空 Tab）。
 
-**2026-12-01 品牌全链路统一为「宥枢」**：内核侧（虚穹枢 → 宥枢）——
+**2026-12-01 品牌全链路统一为「宥枢」**：内核侧（原名虚穹枢 → 宥枢，已统一为宥枢）——
 `package.json` 更名 `yoshu`、网页标题「宥枢」、融合链路标签「宥枢记忆内核」、
 启动横幅/导出文件/README 全部清理旧名；在线更新已禁用（不再从上游官方仓库拉取，
 防止覆盖定制内容）。鸿蒙 App 端名标签同步为「宥枢记忆内核 / 鸿蒙应用「宥枢」/ ECHO 控制台」。
@@ -78,7 +78,7 @@ ECHO 和 YunMoAi 曾被视为**一套工具链的两端**：
 
 **它们怎么配合**：宥枢 App 跑在设备上，要访问电脑上的内核。ECHO 自带「端口映射」功能，
 可以把设备的 `127.0.0.1:7788` 反向映射到电脑的 `7788`，这样 App 不用关心电脑的局域网 IP。
-（早期文档里的 8081 是原 YunMoAi 第三方后端的端口，融合后统一改为虚穹枢的 7788。）
+（早期文档里的 8081 是原 YunMoAi 第三方后端的端口，融合后统一改为宥枢的 7788。）
 
 ---
 
@@ -235,12 +235,12 @@ hvigor 靠目录下的 `sdk-pkg.json` 识别版本，**目录名必须是 `<版�
 ### 内核地址（融合后）
 
 原 YunMoAi 把地址写死在 `http://192.168.2.49:8081`（原作者自己电脑的 IP），
-且网络层假设的是 `{status,data}` 包装协议 —— 与虚穹枢的裸对象接口**根本不兼容**。
+且网络层假设的是 `{status,data}` 包装协议 —— 与宥枢的裸对象接口**根本不兼容**。
 融合后统一由 `core/gateway/XuqiongshuGateway.ets` 做协议转换，地址为三级优先级
 （见 `entry/src/main/ets/common/net/EnvConfig.ets`）：
 
 1. App「设置」页里改（preferences 的 `user_config_base_url`），**不用重新编译**
-2. 编译期默认 `http://127.0.0.1:7788`（`EnvConfig.DEFAULT_BASE_URL`，虚穹枢端口）
+2. 编译期默认 `http://127.0.0.1:7788`（`EnvConfig.DEFAULT_BASE_URL`，宥枢端口）
 3. 配合 ECHO 端口映射：加一条 **反向映射（reverse）** `tcp:7788` → `tcp:7788`，
    设备上的 `127.0.0.1:7788` 就等于电脑上的 `7788`
 
@@ -286,7 +286,7 @@ ECHO 顶部标签栏现为「**宥枢融合**」，它已从"旁观面板"变成
 
 | 能力 | 说明 |
 |---|---|
-| 三端链路图 | 显示 宥枢 / ECHO / 虚穹枢内核 三端在线状态与角色 |
+| 三端链路图 | 显示 宥枢 / ECHO / 宥枢内核 三端在线状态与角色 |
 | 上报心跳 | 每 5 秒向 `/api/fusion/ping` 报到，让内核与鸿蒙端知道桥接端在线 |
 | 共同记忆 | 可写一句话，鸿蒙 App「记忆」页刷新即可读到；也能看到鸿蒙端写来的内容 |
 | 联动事件流 | 实时显示谁在什么时候写了记忆、发了一轮对话 |
@@ -314,7 +314,7 @@ bash scripts/start-fusion.sh
 > 桌面版 **2.3.21**（功能更全），并把融合链路中枢 `fusion-link.js` 移植过去；
 > 老目录保留作备份。
 
-> 注意：虚穹枢是**电脑上的服务，不是鸿蒙 App**。
+> 注意：宥枢内核是**电脑上的服务，不是鸿蒙 App**。
 > 但融合链路中枢 `/api/fusion/*` 让它在运行时与鸿蒙端、ECHO 共享同一份状态，
 > 三者不再隔离。完整说明见 [《融合联动说明》](./融合联动说明.md)。
 
@@ -339,7 +339,7 @@ bash scripts/start-fusion.sh            # 一键：起内核 → 自检 → 编�
 
 | 检查 | 结果 |
 |---|---|
-| 虚穹枢接口实抓 | `POST /api/chat` → `400 {"error":"请先填写 API 设置"}`；`GET /api/graph` 真实字段已对齐 |
+| 宥枢接口实抓 | `POST /api/chat` → `400 {"error":"请先填写 API 设置"}`；`GET /api/graph` 真实字段已对齐 |
 | **本轮：三端融合链路自检** | `node scripts/check-fusion.mjs` → **9/9 通过**（心跳、跨端共同记忆、联动对话、三端同时在线） |
 | **本轮：一键编排完整版** | `bash scripts/start-fusion.sh` → `FULL_EXIT=0`，自检 9/9 + 编译 + 验签全过 |
 | ECHO `npx tsc --noEmit` / `eslint` / `npm run build` | 0 错误、0 问题、构建成功；产物内确认含「融合链路」与 `/api/fusion/status` |
@@ -365,7 +365,7 @@ bash scripts/start-fusion.sh            # 一键：起内核 → 自检 → 编�
 | `ets/core/model/MindModels.ets` | 统一数据模型（ChatMessage / ChatReply / MindSnapshot / EngineStatus） |
 | `ets/core/model/FusionModels.ets` | **本轮新增**融合链路表现层模型（端 / 事件 / 共同记忆） |
 | `ets/core/gateway/IMindGateway.ets` | 网关接口（表现层只依赖它） |
-| `ets/core/gateway/XuqiongshuGateway.ets` | 唯一知道虚穹枢裸接口的地方，负责协议转换、自带降级 |
+| `ets/core/gateway/XuqiongshuGateway.ets` | 唯一知道宥枢裸接口的地方，负责协议转换、自带降级 |
 | `ets/core/gateway/GatewayFactory.ets` | 按运行模式决定数据源（自动联动 / 独立演示），低耦合开关 |
 | `ets/core/gateway/DemoGateway.ets` | 独立演示数据源：App 自带内容，模拟记忆生长，内核失败时兜底 |
 | `ets/core/fusion/FusionClient.ets` | **本轮新增**融合链路客户端：心跳 / 共同记忆 / 状态，连不上静默降级 |
@@ -404,12 +404,12 @@ bash scripts/start-fusion.sh            # 一键：起内核 → 自检 → 编�
 | 两个并排实心按钮 | 一个胶囊主按钮 + 文字次操作 |
 
 ### 链路状态修正
-中枢原有 4 个端，其中「虚穹枢网页」从未上报心跳，永远离线，导致怎么跑都只有 `2/4`。
-现收敛为**真实的 3 端**（宥枢 / ECHO / 虚穹枢内核），自检会点亮三端并自动归零演示数据，
+中枢原有 4 个端，其中「宥枢网页」从未上报心跳，永远离线，导致怎么跑都只有 `2/4`。
+现收敛为**真实的 3 端**（宥枢 / ECHO / 宥枢内核），自检会点亮三端并自动归零演示数据，
 界面只显示「已同步」，不暴露端数。
 
 ### 两个真 bug（都有真机截图为证）
-1. **空库兜底**：全新安装的虚穹枢 `/api/graph` 全返回 0，首页会出现 `0 / 0 / 0`。
+1. **空库兜底**：全新安装的宥枢内核 `/api/graph` 全返回 0，首页会出现 `0 / 0 / 0`。
    `MindStore.withFallback()` 在内核确实全空时借用 App 本地演示数值补齐概览，
    真实数据一旦存在就原样显示，不做伪装；「她」页仍展示内核自己的时钟。
 2. **ArkUI `@Builder` 按值传参**：把 `${this.store.snapshot.xxx}` 当参数传给
@@ -458,7 +458,7 @@ bash scripts/start-fusion.sh            # 一键：起内核 → 自检 → 编�
 > 方向（用户 2026-11-29 明确）：不是做「词库」，而是做 **Claude Code / Codex / DeepSeek Harness
 > 那一类的东西** —— 一个会自己规划、自己动手的智能体运行框架，而且长在鸿蒙 App 里、
 > 用 ArkTS 原生实现（参考 ChatGPT / Claude / 通义千问的记忆管理形态整理界面）。
-> 电脑上的虚穹枢内核一行未动（零侵入），本功能是 App 自己的能力，断网也能演示。
+> 电脑上的宥枢内核一行未动（零侵入），本功能是 App 自己的能力，断网也能演示。
 
 ### 这是什么
 

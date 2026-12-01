@@ -1,7 +1,7 @@
 # 宥枢 —— 基于 HarmonyOS 的智能伙伴应用
 
 > 会自己长记忆的 AI 伙伴：**鸿蒙（HarmonyOS / ArkTS / ArkUI）App 为主体**，
-> 虚穹枢仿生记忆神经网络内核为支撑，融合链路把三端连成一条真实数据链。
+> 宥枢仿生记忆神经网络内核为支撑，融合链路把三端连成一条真实数据链。
 
 ![首页](./docs/screenshots/home.jpeg)  ![对话](./docs/screenshots/chat.jpeg)  ![神经图谱](./docs/screenshots/mind.jpeg)
 
@@ -11,7 +11,7 @@
 
 | 名称 | 链接 | 说明 |
 |---|---|---|
-| 🌐 虚穹枢网页端 | http://8.148.15.231/yoshu/ | 内核自带大脑（**对话 / 脑图 / 本子 / 图片 / 资料 / 设置** 6 大模块），**线上真实数据** |
+| 🌐 宥枢网页端 | http://8.148.15.231/yoshu/ | 内核自带大脑（**对话 / 脑图 / 本子 / 图片 / 资料 / 设置** 6 大模块），**线上真实数据** |
 | 🖥️ 智能体 12 步工具回路大屏 | http://8.148.15.231/live/ops-live.html | OPS 大屏：工具轨迹 + 实时指标 |
 | 🧠 记忆神经网络大屏 | http://8.148.15.231/live/neural-live.html | 神经网络可视化大屏 |
 | 🔗 三端联动大屏 | http://8.148.15.231/live/yishu-live.html | 三端链路实时状态 |
@@ -65,9 +65,9 @@
 | 三端联动大屏 | ![三端联动](./docs/screenshots/console_yishu.jpeg) | `display-live/yishu-live.html`：三端链路实时状态 |
 | 智能体控制台 | ![智能体大屏](./docs/screenshots/console_agent.jpeg) | `display-live/agent-display-index.html`：智能体运行面板 |
 | 毕设资料图谱 | ![资料图谱](./docs/screenshots/atlas.jpeg) | `yishu-atlas/`：作品 / 方法 / 卡片笔记可视化图谱（银灰主题） |
-| 虚穹枢网页端 | ![内核网页](./docs/screenshots/kernel_web.jpeg) | 公网 `http://8.148.15.231/yoshu/`：虚穹枢大脑（醒睡 / 对话 / 脑图 / 会话） |
+| 宥枢网页端 | ![内核网页](./docs/screenshots/kernel_web.jpeg) | 公网 `http://8.148.15.231/yoshu/`：宥枢大脑（醒睡 / 对话 / 脑图 / 会话） |
 
-**虚穹枢网页端 · 各模块（公网实测）**
+**宥枢网页端 · 各模块（公网实测）**
 
 | 模块 | 截图 | 说明 |
 |---|---|---|
@@ -95,7 +95,7 @@
 | 端 | 角色 | 技术栈 |
 |---|---|---|
 | **宥枢（鸿蒙 App）** | 主体 · 要交付、编译、演示的作品 | ArkTS / ArkUI（HarmonyOS NEXT，API 26） |
-| **虚穹枢内核** | 支撑 · 记忆神经网络 + 融合链路中枢（`/api/fusion/*`） | Node.js（`hongmo/xuqiongshu-main`） |
+| **宥枢内核** | 支撑 · 记忆神经网络 + 融合链路中枢（`/api/fusion/*`） | Node.js（`hongmo/xuqiongshu-main`） |
 | **ECHO 控制台** | 工具 · HDC 图形界面 + 链路上第三端 | Electron（不入库，见下方说明） |
 
 - App 默认**自动联动**：打开即探测内核并上报心跳，通了用真实数据，断了自动降级本地，不白屏；
@@ -104,7 +104,7 @@
 
 ```
 ┌─────────────┐   HTTP + x-fusion-token   ┌──────────────────┐
-│  宥枢 App    │ ─────────────────────────▶ │  虚穹枢内核 Node    │
+│  宥枢 App    │ ─────────────────────────▶ │  宥枢内核 Node    │
 │ (HarmonyOS)  │ ◀───────────────────────── │  /api/fusion/*    │
 └─────────────┘   心跳/对话/图谱/记忆      └──────────────────┘
 ```
@@ -150,7 +150,7 @@ bash scripts/start-fusion.sh          # 一键：起内核 → 自检 → 编译
 ├── privacy.json                    # 隐私配置
 └── hongmo/                         # 工作台
     ├── openharmony-App-YunmoAi-master/   # ★ 主体：鸿蒙应用（内层同名目录为工程根）
-    ├── xuqiongshu-main/                  # 支撑：虚穹枢神经网络内核（Node）
+    ├── xuqiongshu-main/                  # 支撑：宥枢神经网络内核（Node）
     ├── yishu-atlas/                      # 配套：毕设资料图谱（浏览器端）
     ├── display-live/                     # 配套：答辩大屏（实时指标 LIVE）
     ├── assets/                           # 品牌资源
@@ -195,7 +195,7 @@ bash scripts/start-fusion.sh          # 一键：起内核 → 自检 → 编译
 ---
 
 > **题目建议**：《基于 HarmonyOS 的智能伙伴应用「宥枢」设计与实现》
-> 主体是鸿蒙应用；虚穹枢神经网络、Node 服务、ECHO 均为支撑技术栈。
+> 主体是鸿蒙应用；宥枢神经网络、Node 服务、ECHO 均为支撑技术栈。
 
 ---
 
