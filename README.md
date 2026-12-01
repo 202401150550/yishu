@@ -3,7 +3,23 @@
 > 会自己长记忆的 AI 伙伴：**鸿蒙（HarmonyOS / ArkTS / ArkUI）App 为主体**，
 > 虚穹枢仿生记忆神经网络内核为支撑，融合链路把三端连成一条真实数据链。
 
-![首页](./docs/screenshots/home.jpeg)  ![对话](./docs/screenshots/chat.jpeg)
+![首页](./docs/screenshots/home.jpeg)  ![对话](./docs/screenshots/chat.jpeg)  ![神经图谱](./docs/screenshots/mind.jpeg)
+
+---
+
+## 〇、在线演示链接（可直接打开）
+
+| 名称 | 链接 | 说明 |
+|---|---|---|
+| 🌐 虚穹枢网页端 | http://8.148.15.231/yoshu/ | 内核自带大脑（醒睡 / 对话 / 脑图 / 会话），**线上真实数据** |
+| 🖥️ 智能体 12 步工具回路大屏 | http://8.148.15.231/live/ops-live.html | OPS 大屏：工具轨迹 + 实时指标 |
+| 🧠 记忆神经网络大屏 | http://8.148.15.231/live/neural-live.html | 神经网络可视化大屏 |
+| 🔗 三端联动大屏 | http://8.148.15.231/live/yishu-live.html | 三端链路实时状态 |
+| ⚙️ 智能体控制台大屏 | http://8.148.15.231/live/agent-display-index.html | 智能体运行面板 |
+| 🔔 融合链路状态 API | http://8.148.15.231/yoshu/api/fusion/status | JSON：三端在线 / 共同记忆 / 事件流 |
+
+> 说明：大屏与网页端已部署到公网服务器（Nginx `/live/` + `/yoshu/` 反代，自动携带访问令牌），
+> 打开即用、无需本地配置。核心演示建议仍用本地模拟器 + 本机内核（数据最完整）。
 
 ---
 
@@ -27,8 +43,14 @@
 | 状态 | ![状态](./docs/screenshots/state.jpeg) | 她醒着 / 心境 / 时间进度（实时来自内核） |
 | 神经图谱 | ![神经图谱](./docs/screenshots/mind.jpeg) | 来自内核的真实脑区网络（海马、颞叶…） |
 | 智能体 | ![智能体](./docs/screenshots/agent.jpeg) | 目标 / 待办 / 任务区工作台 |
+| 智能体 · 真实模型回路 | ![真实模型回路](./docs/screenshots/agent_realmodel.jpeg) | 连真实 OpenAI 兼容端点跑通「读 README 总结成三点」 |
+| 智能体 · 词库 | ![词库](./docs/screenshots/agent_lexicon.jpeg) | 本地业务词库 631 条（同义词 / 口语 / 术语） |
+| 智能体 · 运行指标 | ![运行指标](./docs/screenshots/agent_metrics.jpeg) | 每步 token / 速率分布 / 历史统计 |
 | 本子 | ![本子](./docs/screenshots/notebook.jpeg) | 宥枢自己写的日记 |
 | 画作 | ![画作](./docs/screenshots/drawings.jpeg) | 宥枢自己画的画 |
+| 她 · 会话 | ![她](./docs/screenshots/her.jpeg) | 与「她」的多轮会话列表 |
+| 资料库 | ![资料库](./docs/screenshots/library.jpeg) | 发给她的文件资料 |
+| 计划 | ![计划](./docs/screenshots/schedule.jpeg) | 她的计划清单 |
 | 睡眠 | ![睡眠](./docs/screenshots/sleep.jpeg) | 哄睡 / 唤醒 / 此刻想想 |
 
 > 📷 以上截图均来自本地模拟器（Mate 90 Pro，1280×2832）实拍，与部署到设备上的界面一致。
@@ -38,6 +60,7 @@
 | 界面 | 截图 | 说明 |
 |---|---|---|
 | 智能体 12 步工具回路 | ![工具回路大屏](./docs/screenshots/console_ops.jpeg) | `display-live/ops-live.html`：宥枢工具调用轨迹 + 实时指标 |
+| 工具回路 · LIVE 实测 | ![LIVE 实测](./docs/screenshots/console_ops_live.png) | OPS 大屏真实运行画面（0.9s 轮询融合中枢） |
 | 记忆神经网络 | ![神经网络大屏](./docs/screenshots/console_neural.jpeg) | `display-live/neural-live.html`：宥枢记忆神经网络可视化 |
 | 三端联动大屏 | ![三端联动](./docs/screenshots/console_yishu.jpeg) | `display-live/yishu-live.html`：三端链路实时状态 |
 | 智能体控制台 | ![智能体大屏](./docs/screenshots/console_agent.jpeg) | `display-live/agent-display-index.html`：智能体运行面板 |
