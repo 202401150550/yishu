@@ -86,9 +86,14 @@
 
 ## 二、架构
 
-![架构示意](./hongmo/openharmony-App-YunmoAi-master/openharmony-App-YunmoAi-master/doc/images/architecture.png)
+![宥枢整体框架：对话与感知、仿生大脑引擎、睡眠巩固与自我进化三层](./hongmo/xuqiongshu-main/xuqiongshu-main/docs/architecture.png)
 
-> 上图为项目自带的架构示意（源自原版工程 doc/，示意分层关系，非界面截图）。
+> 上图为**本项目（宥枢内核）真实架构图**：对话与感知、仿生大脑引擎、睡眠巩固与自我进化三层，
+> 出自内核文档 `xuqiongshu-main/xuqiongshu-main/docs/architecture.png`。
+
+![她的记忆是怎么长出来的：零件、一件记忆的一生、回忆流程、八个脑区、四种神经递质](./hongmo/xuqiongshu-main/xuqiongshu-main/docs/memory-overview.png)
+
+> 上图为本项目内核的记忆形成总览图（`docs/memory-overview.png`）：零件、记忆的一生、回忆流程、脑区与神经递质。
 
 ### 三端融合（一条真实数据链）
 
