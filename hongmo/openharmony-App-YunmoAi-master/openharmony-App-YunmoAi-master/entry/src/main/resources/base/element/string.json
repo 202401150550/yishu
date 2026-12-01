@@ -1,0 +1,32 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "基于仿生记忆神经网络的智能伙伴"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "会自己长记忆的 AI 伙伴"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "宥枢"
+    },
+    {
+      "name": "tab_chat",
+      "value": "对话"
+    },
+    {
+      "name": "tab_mind",
+      "value": "神经"
+    },
+    {
+      "name": "tab_state",
+      "value": "她"
+    },
+    {
+      "name": "tab_settings",
+      "value": "设置"
+    }
+  ]
+}

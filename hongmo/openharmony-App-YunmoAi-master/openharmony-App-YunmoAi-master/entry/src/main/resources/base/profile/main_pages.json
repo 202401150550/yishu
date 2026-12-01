@@ -1,0 +1,16 @@
+{
+  "src": [
+    "pages/Index",
+    "pages/Splash",
+    "pages/login/LoginTypesDialog",
+    "pages/mind/Page",
+    "pages/state/Page",
+    "pages/agent/Page",
+    "pages/notebook/Page",
+    "pages/drawings/Page",
+    "pages/library/Page",
+    "pages/schedule/Page",
+    "pages/sleep/Page",
+    "pages/sessions/Page"
+  ]
+}

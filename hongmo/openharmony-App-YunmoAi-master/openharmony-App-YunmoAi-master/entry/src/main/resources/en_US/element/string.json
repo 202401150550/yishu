@@ -1,0 +1,32 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "Companion based on bionic memory network"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "An AI companion that grows its own memory"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "Yoshu"
+    },
+    {
+      "name": "tab_chat",
+      "value": "Chat"
+    },
+    {
+      "name": "tab_mind",
+      "value": "Neural"
+    },
+    {
+      "name": "tab_state",
+      "value": "Her"
+    },
+    {
+      "name": "tab_settings",
+      "value": "Settings"
+    }
+  ]
+}

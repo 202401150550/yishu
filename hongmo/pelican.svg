@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" width="720" height="560" role="img" aria-labelledby="t d">
+  <title id="t">鹈鹕</title>
+  <desc id="d">一只白色鹈鹕站在水边岩石上，长喙下挂着橙色大喉囊</desc>
+
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cdeaf7"/><stop offset="1" stop-color="#f2f9fd"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7fb8da"/><stop offset="1" stop-color="#4e91c2"/>
+    </linearGradient>
+    <linearGradient id="beak" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8c04a"/><stop offset="1" stop-color="#eda03a"/>
+    </linearGradient>
+    <linearGradient id="pouch" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2a437"/><stop offset="1" stop-color="#e0871c"/>
+    </linearGradient>
+    <linearGradient id="rock" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b0a89d"/><stop offset="1" stop-color="#948b80"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 天空与太阳 -->
+  <rect width="900" height="700" fill="url(#sky)"/>
+  <circle cx="112" cy="102" r="62" fill="#ffdd7f" opacity="0.35"/>
+  <circle cx="112" cy="102" r="45" fill="#ffd97a"/>
+
+  <!-- 云 -->
+  <g fill="#ffffff" opacity="0.92">
+    <ellipse cx="660" cy="84" rx="38" ry="17"/><ellipse cx="692" cy="76" rx="26" ry="13"/>
+    <ellipse cx="625" cy="92" rx="24" ry="11"/><ellipse cx="282" cy="58" rx="30" ry="13"/>
+    <ellipse cx="312" cy="52" rx="20" ry="10"/><ellipse cx="252" cy="63" rx="18" ry="9"/>
+  </g>
+
+  <!-- 远处飞鸟 -->
+  <g stroke="#8fa3b5" stroke-width="2.5" fill="none" stroke-linecap="round">
+    <path d="M 148 196 q 9 -9 18 0 q 9 -9 18 0"/>
+    <path d="M 208 236 q 7 -7 14 0 q 7 -7 14 0"/>
+    <path d="M 96 248 q 6 -6 12 0 q 6 -6 12 0"/>
+  </g>
+
+  <!-- 水面 -->
+  <path d="M 0 566 C 120 552 240 578 360 566 C 480 556 600 580 720 566 C 790 559 850 570 900 564 L 900 700 L 0 700 Z" fill="url(#water)"/>
+
+  <!-- 岩石 -->
+  <path d="M 268 566 C 300 534 360 524 405 526 C 465 528 520 542 552 570 L 552 606 C 458 596 340 598 268 606 Z" fill="url(#rock)"/>
+  <path d="M 330 548 Q 358 572 352 598" stroke="#8d857a" stroke-width="3" fill="none" opacity="0.6"/>
+  <path d="M 448 542 Q 468 566 462 592" stroke="#8d857a" stroke-width="3" fill="none" opacity="0.5"/>
+  <ellipse cx="410" cy="596" rx="120" ry="9" fill="none" stroke="#e8f4fa" stroke-width="2.5" opacity="0.55"/>
+  <ellipse cx="402" cy="560" rx="95" ry="10" fill="#4a423a" opacity="0.28"/>
+
+  <!-- 鹈鹕 -->
+  <g>
+    <!-- 尾羽 -->
+    <g fill="#e3dac5">
+      <path d="M 278 392 Q 210 330 185 318 Q 235 350 282 404 Z"/>
+      <path d="M 272 402 Q 228 352 214 346 Q 246 374 280 412 Z"/>
+      <path d="M 268 410 Q 236 378 228 374 Q 252 394 276 420 Z"/>
+    </g>
+
+    <!-- 颈（S 形，深色描边 + 浅色本体） -->
+    <path d="M 470 380 C 575 345 505 250 554 158" fill="none" stroke="#d8cdb6" stroke-width="50" stroke-linecap="round"/>
+    <path d="M 470 380 C 575 345 505 250 554 158" fill="none" stroke="#f4eede" stroke-width="42" stroke-linecap="round"/>
+
+    <!-- 腿与蹼足 -->
+    <g fill="#5b5c66" stroke="#5b5c66">
+      <path d="M 372 492 L 366 552" stroke-width="11" stroke-linecap="round" fill="none"/>
+      <path d="M 428 492 L 442 552" stroke-width="11" stroke-linecap="round" fill="none"/>
+      <path d="M 368 548 Q 342 556 334 566 L 398 566 Q 392 558 376 550 Z"/>
+      <path d="M 442 550 Q 418 556 410 566 L 474 566 Q 468 558 452 552 Z"/>
+    </g>
+
+    <!-- 身体与腹部阴影 -->
+    <ellipse cx="400" cy="410" rx="155" ry="95" fill="#f4eede"/>
+    <path d="M 268 438 C 320 492 480 492 532 438 C 480 472 320 472 268 438 Z" fill="#e7dfcc" opacity="0.8"/>
+    <path d="M 310 350 Q 400 322 490 350" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity="0.35"/>
+
+    <!-- 收拢的翅膀 -->
+    <path d="M 296 398 Q 262 420 248 442 Q 285 434 310 414 Z" fill="#e3dac5"/>
+    <path d="M 468 368 C 515 380 510 430 470 455 C 440 472 380 472 330 445 C 300 428 285 410 292 398 C 330 370 420 355 468 368 Z" fill="#ece4d2"/>
+    <g stroke="#d6cbb2" stroke-width="3" fill="none" stroke-linecap="round">
+      <path d="M 452 452 C 400 462 345 450 305 418"/>
+      <path d="M 462 430 C 412 440 358 432 318 405"/>
+      <path d="M 468 406 C 424 416 375 408 340 390"/>
+    </g>
+
+    <!-- 喉囊（大袋子） -->
+    <path d="M 578 146 C 640 152 700 160 760 168 C 758 185 750 205 735 220 C 705 248 650 252 620 228 C 592 205 582 170 578 146 Z" fill="url(#pouch)"/>
+    <path d="M 602 196 Q 655 236 722 204" fill="none" stroke="#d97f22" stroke-width="2.5" opacity="0.55"/>
+
+    <!-- 头与冠羽 -->
+    <g fill="#e3dac5">
+      <path d="M 542 128 Q 522 106 506 104 Q 524 116 536 132 Z"/>
+      <path d="M 548 118 Q 534 98 520 96 Q 534 108 546 124 Z"/>
+    </g>
+    <circle cx="560" cy="152" r="37" fill="#f4eede"/>
+    <path d="M 536 180 Q 560 192 584 174 Q 572 188 552 186 Q 544 184 536 180 Z" fill="#e7dfcc" opacity="0.7"/>
+
+    <!-- 上喙（带钩尖） -->
+    <path d="M 578 124 C 640 126 700 136 760 152 C 778 156 778 170 762 168 C 700 160 640 152 578 148 Z" fill="url(#beak)"/>
+    <path d="M 600 136 L 646 141" stroke="#c67b16" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- 眼睛 -->
+    <circle cx="572" cy="128" r="6" fill="#2f2b27"/>
+    <circle cx="574" cy="126" r="2" fill="#ffffff"/>
+  </g>
+
+  <!-- 波纹 -->
+  <g fill="none" stroke="#ffffff" stroke-linecap="round">
+    <ellipse cx="150" cy="596" rx="60" ry="7" stroke-width="2.5" opacity="0.4"/>
+    <ellipse cx="150" cy="614" rx="82" ry="8" stroke-width="2" opacity="0.3"/>
+    <ellipse cx="700" cy="590" rx="55" ry="6" stroke-width="2.5" opacity="0.4"/>
+    <ellipse cx="706" cy="608" rx="78" ry="8" stroke-width="2" opacity="0.3"/>
+    <ellipse cx="420" cy="640" rx="95" ry="9" stroke-width="2.5" opacity="0.35"/>
+    <ellipse cx="420" cy="660" rx="125" ry="10" stroke-width="2" opacity="0.25"/>
+  </g>
+</svg>

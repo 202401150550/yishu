@@ -1,0 +1,75 @@
+# ===== 模拟器镜像 / 大文件（不上传）=====
+/Mate 90 Pro/
+/Mate X8/
+**/Mate 90 Pro/
+**/Mate X8/
+*.img
+*.qcow2
+*.qemu
+*.bin
+*.iso
+
+# ===== 敏感材料：签名证书 / 私钥 / 凭据（绝不上传）=====
+scripts/signing/
+**/scripts/signing/
+*.p12
+*.p7b
+*.cer
+*.jks
+*.keystore
+*.key
+*.pem
+**/profile.json
+**/agconnect-services.json
+
+# ===== 构建产物 =====
+**/entry/build/
+**/build/
+**/dist/
+**/outputs/
+**/intermediates/
+/yoshu-build/
+/yoshu-build-cp-test/
+/yoshu-build-test/
+*.hap
+*.tar.gz
+
+# ===== 依赖缓存 =====
+**/node_modules/
+**/oh_modules/
+**/.ohpm/
+**/.hvigor/
+**/.hvigor-cache/
+
+# ===== IDE / 工具 =====
+.idea/
+**/.idea/
+*.iml
+*.log
+.DS_Store
+Thumbs.db
+
+# ===== 模拟器配置（本地设备相关）=====
+*.ini
+!**/.gitignore
+
+# ===== 工作台本地目录（工具缓存）=====
+hongmo/.workbuddy/
+hongmo/.chrome-tmp/
+hongmo/.lo-tmp/
+.workbuddy/
+**/.workbuddy/
+
+# ===== 锁文件 =====
+.~lock.*#
+
+# ===== 打包备份 =====
+hongmo/宥枢云端升级包-*.zip
+*.zip
+
+# ===== 第三方工具（ECHO 融合控制台，Electron 依赖大，不入库）=====
+hongmo/echo-master/
+
+# ===== 运行时数据 =====
+**/data/
+hongmo/xuqiongshu-main/xuqiongshu-main/data/

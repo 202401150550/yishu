@@ -1,0 +1,49 @@
+import preferences from '@ohos.data.preferences';
+import { Constants } from '../common/Constants';
+import { HomeGptRolesRecommend } from '../data/bean/AiApplication';
+import { GptRole } from '../data/bean/GptRole';
+import { AiChatRepository } from '../data/provider/AiChatRepository';
+import Global from '../manager/Global';
+
+export class AiHomeStore {
+
+  defaultAppList: HomeGptRolesRecommend[] = [
+    new HomeGptRolesRecommend("1", "学习",[
+      new GptRole("-1","1","1","1","1"),
+      new GptRole("-1","1","1","1","1"),
+      new GptRole("-1","1","1","1","1"),
+      new GptRole("-1","1","1","1","1")
+    ]),
+    new HomeGptRolesRecommend("2", "写作",[
+      new GptRole("-1","1","1","1","1"),
+      new GptRole("-1","1","1","1","1"),
+      new GptRole("-1","1","1","1","1"),
+      new GptRole("-1","1","1","1","1")
+    ]),
+    new HomeGptRolesRecommend("4", "效率",[
+      new GptRole("-1","1","1","1","1"),
+      new GptRole("-1","1","1","1","1"),
+      new GptRole("-1","1","1","1","1"),
+      new GptRole("-1","1","1","1","1")
+    ])
+  ];
+
+  async init () {
+    let preference = preferences.getPreferencesSync(Global.getContext().context,{name: Constants.GLOBAL_SP})
+    let aiApplicationLocal = preference.getSync(Constants.AI_HOME_APPLICATION,null)
+    if (!aiApplicationLocal) {
+      // TODO json
+    }
+    try {
+      let recommends = await new AiChatRepository().requestHomeRecommends(["1","2","4"]);
+      if (recommends && recommends.length > 0) {
+        this.defaultAppList = recommends;
+      }
+    } catch (e) {
+      // 后端不可达时保留本地默认数据，不要让首页白屏
+      console.log('首页推荐数据获取失败，使用本地默认数据', e);
+    }
+    // TODO json
+    return this.defaultAppList;
+  }
+}
