@@ -11,7 +11,7 @@
 
 | 名称 | 链接 | 说明 |
 |---|---|---|
-| 🌐 虚穹枢网页端 | http://8.148.15.231/yoshu/ | 内核自带大脑（醒睡 / 对话 / 脑图 / 会话），**线上真实数据** |
+| 🌐 虚穹枢网页端 | http://8.148.15.231/yoshu/ | 内核自带大脑（**对话 / 脑图 / 本子 / 图片 / 资料 / 设置** 6 大模块），**线上真实数据** |
 | 🖥️ 智能体 12 步工具回路大屏 | http://8.148.15.231/live/ops-live.html | OPS 大屏：工具轨迹 + 实时指标 |
 | 🧠 记忆神经网络大屏 | http://8.148.15.231/live/neural-live.html | 神经网络可视化大屏 |
 | 🔗 三端联动大屏 | http://8.148.15.231/live/yishu-live.html | 三端链路实时状态 |
@@ -65,7 +65,19 @@
 | 三端联动大屏 | ![三端联动](./docs/screenshots/console_yishu.jpeg) | `display-live/yishu-live.html`：三端链路实时状态 |
 | 智能体控制台 | ![智能体大屏](./docs/screenshots/console_agent.jpeg) | `display-live/agent-display-index.html`：智能体运行面板 |
 | 毕设资料图谱 | ![资料图谱](./docs/screenshots/atlas.jpeg) | `yishu-atlas/`：作品 / 方法 / 卡片笔记可视化图谱（银灰主题） |
-| 虚穹枢网页端 | ![内核网页](./docs/screenshots/kernel_web.jpeg) | `xuqiongshu-main/.../public`：虚穹枢大脑（醒睡 / 脑图 / 本子 / 会话） |
+| 虚穹枢网页端 | ![内核网页](./docs/screenshots/kernel_web.jpeg) | 公网 `http://8.148.15.231/yoshu/`：虚穹枢大脑（醒睡 / 对话 / 脑图 / 会话） |
+
+**虚穹枢网页端 · 各模块（公网实测）**
+
+| 模块 | 截图 | 说明 |
+|---|---|---|
+| 本子 | ![网页本子](./docs/screenshots/kernel_web_notebook.jpeg) | 宥枢自己写的东西 |
+| 图片 | ![网页图片](./docs/screenshots/kernel_web_gallery.jpeg) | 它画的画和截的网页 |
+| 资料 | ![网页资料](./docs/screenshots/kernel_web_files.jpeg) | 她交的文件、资料库、定好的事 |
+| 设置 | ![网页设置](./docs/screenshots/kernel_web_prefs.jpeg) | 偏好设置面板 |
+
+> 💡 网页端 6 大模块为实时界面（对话/脑图/本子/图片/资料/设置），上表展示非 WebGL 渲染的模块；
+> 脑图（WebGL）需在真实浏览器中查看：http://8.148.15.231/yoshu/
 
 > 打开方式：`python -m http.server 8000 --directory display-live` → 浏览器访问各页面，
 > 右下角指标条 LIVE 显示 App 真实运行指标（经融合链路），内核离线时回退 SIMULATED 并标注。
